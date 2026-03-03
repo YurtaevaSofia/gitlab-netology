@@ -5,6 +5,8 @@ stages:
 
 build-job:
   stage: build
+  tags:
+    - docker
   script:
     - echo "Компиляция проекта..."
     - mkdir -p build
@@ -16,6 +18,8 @@ build-job:
 
 test-job:
   stage: test
+  tags:
+    - docker
   script:
     - echo "Запуск тестов..."
     - test -f build/output.txt && echo "Файл найден, тест пройден" || echo "Файл не найден"
@@ -23,6 +27,8 @@ test-job:
 
 deploy-job:
   stage: deploy
+  tags:
+    - docker
   script:
     - echo "Деплой приложения..."
     - echo "Deploy complete"
