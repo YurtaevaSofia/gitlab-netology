@@ -1,0 +1,29 @@
+stages:
+  - build
+  - test
+  - deploy
+
+build-job:
+  stage: build
+  script:
+    - echo "Компиляция проекта..."
+    - mkdir -p build
+    - touch build/output.txt
+    - echo "Build complete"
+  artifacts:
+    paths:
+      - build/
+
+test-job:
+  stage: test
+  script:
+    - echo "Запуск тестов..."
+    - test -f build/output.txt && echo "Файл найден, тест пройден" || echo "Файл не найден"
+    - echo "Testing complete"
+
+deploy-job:
+  stage: deploy
+  script:
+    - echo "Деплой приложения..."
+    - echo "Deploy complete"
+  environment: production
